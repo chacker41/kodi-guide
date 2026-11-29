@@ -1,6 +1,6 @@
 # Stream addresses left out of us.m3u: found dead from a home connection (playlist -> a video segment).
 # One per line: address, then a comment. A channel whose address changes upstream comes back by itself.
-# Checked 2026-11-20; only 'not found', 'timed out' and 'no such server' are listed (not 403/502/503).
+# Checked 2026-11-20; only 'not found', 'timed out' and 'no such server' are listed, plus 403/204 replies that held for a week (2026-11-29).
 http://41.205.93.154/AMC/index.m3u8  # AMC: not found
 https://amg00145-fremantlemedian-baywatch-samsungau-gtsd6.amagi.tv/playlist/amg00145-fremantlemedian-baywatch-samsungau/playlist.m3u8  # Baywatch: no such server
 https://linear-701.frequency.stream/dist/stirr/701/hls/master/playlist.m3u8  # CBS (WWMT): not found
@@ -109,3 +109,5 @@ http://23.237.104.106:8080/USA_SEC_NETWORK/index.m3u8  # SEC Network: timed out 
 http://23.237.104.106:8080/USA_STARZ_WEST/index.m3u8  # Starz West: timed out (server 23.237.104.106 offline)
 http://23.237.104.106:8080/USA_VICETV/index.m3u8  # VICE TV: timed out (server 23.237.104.106 offline)
 http://23.237.104.106:8080/USA_YES_NETWORK/index.m3u8  # Yes Network: timed out (server 23.237.104.106 offline)
+https://cache0.wonvt.st/live/1ewxgzu023dos60vlh62k/master.m3u8  # Nickelodeon: 403 since 2026-11-22 (Nickelodeon Pluto TV still plays)
+https://wnjtdt.lls.pbs.org/out/v1/e62efd8d4f92403996425fc389df0ffd/index.m3u8  # PBS: empty reply (204) 2026-11-29
