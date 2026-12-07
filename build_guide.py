@@ -21,6 +21,11 @@ from datetime import datetime, timedelta, timezone
 from xml.sax.saxutils import escape, quoteattr
 
 PLAYLIST = "https://iptv-org.github.io/iptv/regions/amer.m3u"
+FREE_TV = "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8"   # American channels iptv-org lacks
+# Free-TV ids for channels iptv-org has under another id (so they are not listed twice and take iptv-org's guide)
+FREE_TV_SAME = {"ABCNews.us": "ABCNewsLive.us", "BloombergTelevision.us": "BloombergTV.us", "BloombergTVPlus.us": "BloombergTV.us",
+                "CBSNews.us": "CBSNews247.us", "FOXLiveNow.us": "LiveNOWfromFOX.us", "Cheddar.us": "CheddarNews.us",
+                "BBCHome.us": "BBCHomeGarden.us", "DryBarComedy.us": "DryBarComedyPlus.us", "Newsmax.us": "NewsmaxTV.us"}
 API = "https://iptv-org.github.io/api/"   # feeds.json (languages, feed names), channels.json (names), logos.json
 DEAD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dead_streams.txt")
 NUMBERS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "channel_numbers.tsv")   # numbers once given
@@ -265,8 +270,42 @@ def stream_lines(text, i):
     return None
 
 
+def free_tv(text, known, removed, dead, feeds, channels):
+    """Free-TV/IPTV's American channels (its USA group; its News, Business and Weather groups' .us ones and
+    Pluto's; its other country groups hold foreign feeds of US channels) under the same rules as iptv-org's, skipping any in known
+    (a set of lowercase ids, normalized names and addresses already kept; FREE_TV_SAME maps its ids to iptv-org's): [(tvg-id, name, #EXTINF head, address)].
+    A channel without a tvg-id gets one from its name. group-title becomes iptv-org's categories (for numbering)."""
+    out = []
+    for i, line in enumerate(text):
+        if not line.startswith("#EXTINF"):
+            continue
+        attr = lambda k: (re.search(k + r'="([^"]*)"', line) or [None, ""])[1]
+        name = re.sub(r"\s*[\u24b6-\u24e9]", "", line.rsplit(",", 1)[-1]).strip()   # Ⓢ not HD, Ⓖ geo-blocked, Ⓨ YouTube
+        tid, grp = attr("tvg-id") or re.sub(r"\W", "", name) + ".us", attr("group-title")
+        tid = FREE_TV_SAME.get(tid, tid)
+        url = stream_lines(text, i)
+        # a .us channel elsewhere is a foreign feed, unless it is Pluto's (jmp2.uk links are the US service's)
+        if not (grp == "USA" or attr("tvg-id").endswith(".us") and (grp in ("News", "Business", "Weather") or "//jmp2.uk/" in (url or ""))):
+            continue
+        # a web page (YouTube, Twitch) is no stream; a bare address is a rebroadcast (see FAST_HOST)
+        if not url or ".m3u8" not in url or re.match(r"https?://[\d.]+[:/]", url.splitlines()[-1]) or url in dead:
+            continue
+        c = channels.get(tid) or {}
+        main = next((f for (ch, _), f in feeds.items() if ch == tid and f.get("is_main")), {})
+        if tid in removed or LEAVE_OUT_CATEGORIES & set(c.get("categories", [])) or \
+                main.get("languages", [LANGUAGE])[0] != LANGUAGE or NON_ENGLISH_NAME.search(c.get("name", "") + " " + name):
+            continue
+        if {tid.lower(), norm(name), norm(c.get("name", "")), url} & known:
+            continue
+        cats = ";".join(x.capitalize() for x in c.get("categories", [])) or "Undefined"
+        head = re.sub(r' group-title="[^"]*"', "", line.rsplit(",", 1)[0]) + f' group-title="{cats}"'
+        out.append((tid, name, re.sub(r' tvg-id="[^"]*"', "", head) + f' tvg-id="{tid}"', url))
+        known |= {tid.lower(), norm(name), url}
+    return out
+
+
 def load_channels():
-    """The playlist's US English channels (not the dead ones), and lookups by id and name."""
+    """The playlist's US English channels (not the dead ones) and Free-TV's (free_tv), and lookups by id and name."""
     feeds = {(f["channel"], f["id"]): f for f in json.loads(fetch(API + "feeds.json"))}
     channels = {c["id"]: c for c in json.loads(fetch(API + "channels.json"))}
     streams = json.loads(fetch(API + "streams.json"))   # every stream iptv-org knows, for spare_stream
@@ -295,6 +334,13 @@ def load_channels():
             found.append((tid, base_name(tid, line.rsplit(",", 1)[-1].strip(), feeds, channels), line.rsplit(",", 1)[0], url))
     # (tvg-id, iptv-org's name, the #EXTINF up to its title, address lines, (name, feed, is main));
     # the names the viewer sees are settled once the kept channels are known (write_outputs)
+    known = {tid.split("@")[0].lower() for tid, *_ in found} | {url for *_, url in found}
+    for tid, *_ in found:
+        c = channels.get(tid.split("@")[0]) or {}
+        known |= {norm(n) for n in [c.get("name", "")] + c.get("alt_names", [])}
+    known |= {norm(base[0]) for _, base, *_ in found}
+    for tid, name, head, url in free_tv(fetch(FREE_TV).decode("utf-8", "replace").splitlines(), known, removed, dead, feeds, channels):
+        found.append((tid, base_name(tid, name, feeds, channels), head, url))
     chans = [(tid, base[0], head, url, base) for tid, base, head, url in found]
     by_base = {c[0].split("@")[0].lower(): c[0] for c in chans}
     by_name = {}

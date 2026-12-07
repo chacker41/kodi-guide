@@ -36,3 +36,4 @@ Freeform.us  # unofficial rebroadcast of paid cable
 History.us  # unofficial rebroadcast of paid cable
 NationalGeographic.us  # unofficial rebroadcast of paid cable
 Bravo.us  # unofficial rebroadcast of paid cable
+Newsmax.us  # hard-right news (Free-TV/IPTV id for Newsmax TV)

@@ -91,3 +91,26 @@ streams = [{"channel": "X.us", "feed": "UK", "url": "https://jmp2.uk/plu-1.m3u8"
 assert spare_stream("X.us", "US", streams, set()) == "https://pb-abc.akamaized.net/X.m3u8"
 assert spare_stream("X.us", "US", streams, {"https://pb-abc.akamaized.net/X.m3u8"}) == "https://jmp2.uk/plu-1.m3u8"
 assert spare_stream("Z.us", "US", streams, set()) is None
+
+# Free-TV: American channels only, none twice, no web pages or bare addresses, iptv-org's id where it has one
+from build_guide import free_tv
+ftv = """#EXTINF:-1 tvg-id="New.us" group-title="USA",New Ⓖ
+https://a.example/new.m3u8
+#EXTINF:-1 tvg-id="Dup.us" group-title="USA",Dup
+https://a.example/dup.m3u8
+#EXTINF:-1 tvg-id="CNBC.us" group-title="USA",CNBC Ⓨ
+https://www.youtube.com/c/CNBC/live
+#EXTINF:-1 tvg-id="Ip.us" group-title="USA",Ip
+http://1.2.3.4:8080/ip/index.m3u8
+#EXTINF:-1 tvg-id="AXN.us" group-title="Poland",AXN Poland
+https://a.example/axn.m3u8
+#EXTINF:-1 tvg-id="Jam.us" group-title="Poland",Monster Jam
+https://jmp2.uk/plu-1.m3u8
+#EXTINF:-1 tvg-id="ABCNews.us" group-title="USA",ABC News
+https://a.example/abc.m3u8
+#EXTINF:-1 tvg-country="US" group-title="USA",Botflix TV
+https://a.example/bot.m3u8""".splitlines()
+got = [(t, n) for t, n, h, u in free_tv(ftv, {"dup.us", "abcnewslive.us"}, set(), set(), {}, {})]
+assert got == [("New.us", "New"), ("Jam.us", "Monster Jam"), ("BotflixTV.us", "Botflix TV")], got
+ftv2 = ['#EXTINF:-1 group-title="Canada",Global News', 'https://jmp2.uk/plu-2.m3u8']   # no id, not in the USA group
+assert free_tv(ftv2, set(), set(), set(), {}, {}) == []

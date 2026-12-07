@@ -125,3 +125,5 @@ https://aegis-cloudfront-1.tubi.video/c95700f8-e51c-4a36-ad46-56f70fc9f1d9/playl
 http://212.5.144.156:8080/id/index.m3u8  # Investigation Discovery: refused (403)
 https://rfdtv-jw.cdn.vustreams.com/live/7cba1a3b-318a-4097-8492-374478370b91/live.isml/7cba1a3b-318a-4097-8492-374478370b91.m3u8  # RFD-TV: unavailable (503)
 https://25f6ebf6.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fT3ZlcnRpbWVfSExT/playlist.m3u8  # Overtime: timed out (504)
+https://ntv2.akamaized.net/hls/live/2013923/NASA-NTV2-HLS/master.m3u8  # NASA TV Media (Free-TV): not found 2026-12-07
+https://api.new.livestream.com/accounts/12638076/events/8488790/live.m3u8  # KTCA-DT5 (Free-TV): no such server 2026-12-07
