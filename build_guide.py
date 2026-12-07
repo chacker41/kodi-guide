@@ -26,6 +26,10 @@ DEAD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dead_streams.tx
 NUMBERS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "channel_numbers.tsv")   # numbers once given
 REMOVED = os.path.join(os.path.dirname(os.path.abspath(__file__)), "removed_channels.txt")
 LEAVE_OUT_CATEGORIES = {"religious"}   # iptv-org categories the household does not want
+# Free ad-supported services (Pluto through jmp2.uk, Plex, Tubi, Vizio/Samsung/Xumo through Amagi, Wurl,
+# Frequency): when the playlist's stream for a channel is dead, another of iptv-org's streams for it from one of
+# these stands in (spare_stream). Rebroadcasts of paid channels from bare addresses or resellers never do.
+FAST_HOST = re.compile(r"https://([^/]*\.)?(jmp2\.uk|pb-[a-z0-9]+\.akamaized\.net|tubi\.video|amagi\.tv|wurl\.com|frequency\.stream)/")
 # names that say the channel is in another language ("CBS en espanol", "Telemundo", "Cine Romantico")
 NON_ENGLISH_NAME = re.compile(
     r"[áéíóúñ¿¡ãõç]|\b(en espa[nñ]ol|espa[nñ]ol|spanish|latin|latino|latinx|latina|m[eé]xico|deportes|cine|"
@@ -238,6 +242,15 @@ def dead_streams():
     return {l.split()[0] for l in open(DEAD, encoding="utf-8") if l.strip() and not l.startswith("#")}
 
 
+def spare_stream(ch, feed, streams, dead):
+    """Another of iptv-org's streams (streams.json) for a channel whose playlist stream is dead: a free service's
+    (FAST_HOST) that is not dead itself and needs no referrer or user agent, the same feed first. None if none."""
+    alts = [s for s in streams if s.get("channel") == ch and FAST_HOST.match(s.get("url", "")) and s["url"] not in dead
+            and not s.get("referrer") and not s.get("user_agent")]
+    alts.sort(key=lambda s: s.get("feed") != feed)
+    return alts[0]["url"] if alts else None
+
+
 def stream_lines(text, i):
     """The lines after the #EXTINF at text[i] up to its address: option lines (#EXTVLCOPT referrer or user
     agent, #KODIPROP) kept above it, as IPTV Simple reads them. None when the entry has no address."""
@@ -256,6 +269,7 @@ def load_channels():
     """The playlist's US English channels (not the dead ones), and lookups by id and name."""
     feeds = {(f["channel"], f["id"]): f for f in json.loads(fetch(API + "feeds.json"))}
     channels = {c["id"]: c for c in json.loads(fetch(API + "channels.json"))}
+    streams = json.loads(fetch(API + "streams.json"))   # every stream iptv-org knows, for spare_stream
     text = fetch(PLAYLIST).decode("utf-8", "replace").splitlines()
     dead, removed, found = dead_streams(), removed_channels(), []
     for i, line in enumerate(text):
@@ -275,7 +289,9 @@ def load_channels():
         if NON_ENGLISH_NAME.search((channels.get(ch) or {}).get("name", "") + " " + line.rsplit(",", 1)[-1]):
             continue
         url = stream_lines(text, i)
-        if url and url.splitlines()[-1] not in dead:
+        if url and url.splitlines()[-1] in dead:
+            url = spare_stream(ch, fd, streams, dead)
+        if url:
             found.append((tid, base_name(tid, line.rsplit(",", 1)[-1].strip(), feeds, channels), line.rsplit(",", 1)[0], url))
     # (tvg-id, iptv-org's name, the #EXTINF up to its title, address lines, (name, feed, is main));
     # the names the viewer sees are settled once the kept channels are known (write_outputs)

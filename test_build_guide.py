@@ -1,6 +1,6 @@
 """Checks for the guide builder: python3 test_build_guide.py"""
 from datetime import datetime, timedelta, timezone
-from build_guide import NON_ENGLISH_NAME, PLACEHOLDER, channel_numbers, display_names, whitened, logo_candidates, logo_rank, norm, stream_lines, xmltv_time
+from build_guide import NON_ENGLISH_NAME, PLACEHOLDER, channel_numbers, display_names, whitened, logo_candidates, logo_rank, norm, spare_stream, stream_lines, xmltv_time
 
 # placeholder listings are no listings
 assert all(PLACEHOLDER.fullmatch(s) for s in ("No Data", "Channel No Longer Available", "teleup-event_1679249810_2590"))
@@ -81,3 +81,13 @@ try:   # sharp enough first (400 px), then see-through, then bigger
     assert logo_rank(b"not a picture") == (0, False, False, 0)
 except ImportError:
     print("Pillow not installed: logo_rank checks skipped")
+
+# a dead stream: another of iptv-org's for the channel, a free service's only, the same feed first
+streams = [{"channel": "X.us", "feed": "UK", "url": "https://jmp2.uk/plu-1.m3u8"},
+           {"channel": "X.us", "feed": "US", "url": "http://1.2.3.4:8080/x/index.m3u8"},             # bare address: never
+           {"channel": "X.us", "feed": "US", "url": "https://a-b.playouts.now.amagi.tv/p.m3u8", "referrer": "r"},  # needs a referrer
+           {"channel": "X.us", "feed": "US", "url": "https://pb-abc.akamaized.net/X.m3u8"},
+           {"channel": "Y.us", "feed": "US", "url": "https://tubi.video/y.m3u8"}]
+assert spare_stream("X.us", "US", streams, set()) == "https://pb-abc.akamaized.net/X.m3u8"
+assert spare_stream("X.us", "US", streams, {"https://pb-abc.akamaized.net/X.m3u8"}) == "https://jmp2.uk/plu-1.m3u8"
+assert spare_stream("Z.us", "US", streams, set()) is None

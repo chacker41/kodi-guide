@@ -111,3 +111,17 @@ http://23.237.104.106:8080/USA_VICETV/index.m3u8  # VICE TV: timed out (server 2
 http://23.237.104.106:8080/USA_YES_NETWORK/index.m3u8  # Yes Network: timed out (server 23.237.104.106 offline)
 https://cache0.wonvt.st/live/1ewxgzu023dos60vlh62k/master.m3u8  # Nickelodeon: 403 since 2026-11-22 (Nickelodeon Pluto TV still plays)
 https://wnjtdt.lls.pbs.org/out/v1/e62efd8d4f92403996425fc389df0ffd/index.m3u8  # PBS: empty reply (204) 2026-11-29
+# Checked 2026-12-07 three times from home (playlist -> a video segment); free channels among these fall back to a free service's stream (spare_stream).
+https://mdc.ott.alticeusa.net/live4.ott.optimum.net/live4-uploads/N12XH_A1/index_new.m3u8?omap=https  # News12 Bronx: not found
+https://d1a8aq6t30gkqj.cloudfront.net/v1/amc_overtime_1/samsungheadend_us/latest/main/hls/playlist_hd.m3u8  # Overtime: bad gateway (502)
+https://aegis-cloudfront-1.tubi.video/a0ad4b53-ab3a-48dd-be12-bc7f533c372c/playlist.m3u8  # Ebony TV by Lionsgate: not found
+https://aegis-cloudfront-1.tubi.video/1e764712-0649-4946-bd7e-f1bbba3be6fa/playlist.m3u8  # Cold Case Files: not found
+https://aegis-cloudfront-1.tubi.video/ff0ad399-75ed-42ba-8c60-75bb6cb8c929/playlist.m3u8  # Dog the Bounty Hunter: not found
+https://cache0.wonvt.st/live/0c4r73315dt0we0fitn3j/master.m3u8  # A&E: refused (403)
+https://amg01705-amg01705c1-amgplt0095.playout.now3.amagi.tv/playlist.m3u8  # Electric Now: no such server
+https://amg09501-questar-amg09501c1-vizio-us-2907.playouts.now.amagi.tv/playlist/amg09501-quester-gotraveler-vizious/playlist.m3u8  # GoTraveler: no such server
+https://stream.ads.ottera.tv/playlist.m3u8?network_id=13171  # Ketchup TV: bad request (400)
+https://aegis-cloudfront-1.tubi.video/c95700f8-e51c-4a36-ad46-56f70fc9f1d9/playlist.m3u8  # BritBox Mysteries: not found
+http://212.5.144.156:8080/id/index.m3u8  # Investigation Discovery: refused (403)
+https://rfdtv-jw.cdn.vustreams.com/live/7cba1a3b-318a-4097-8492-374478370b91/live.isml/7cba1a3b-318a-4097-8492-374478370b91.m3u8  # RFD-TV: unavailable (503)
+https://25f6ebf6.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fT3ZlcnRpbWVfSExT/playlist.m3u8  # Overtime: timed out (504)
