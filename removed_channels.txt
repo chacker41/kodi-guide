@@ -13,3 +13,26 @@ SalemNewsChannel.us  # conservative talk (Salem Media)
 TheFirstTV.us  # hard-right news
 FoxNewsChannel.us  # conservative news (household's choice)
 MBC1USA.us  # Arabic network (English listed first)
+CNN.us  # unofficial rebroadcast of paid cable (household's choice 2026-12-07)
+FoxBusinessNetwork.us  # unofficial rebroadcast of paid cable
+MSNOW.us  # unofficial rebroadcast of paid cable
+beINSportsUSA.us  # unofficial rebroadcast of paid cable (the free beIN SPORTS XTRA stays)
+DiscoveryTurbo.us  # unofficial rebroadcast of paid cable
+ESPN.us  # unofficial rebroadcast of paid cable
+ESPN2.us  # unofficial rebroadcast of paid cable
+ESPNU.us  # unofficial rebroadcast of paid cable
+FoxSports1.us  # unofficial rebroadcast of paid cable
+GolfChannel.us  # unofficial rebroadcast of paid cable
+NFLNetwork.us  # unofficial rebroadcast of paid cable
+HallmarkMystery.us  # unofficial rebroadcast of paid cable
+UniversalCinema.us  # unofficial rebroadcast of paid cable
+DiscoveryChannel.us  # unofficial rebroadcast of paid cable
+AXSTV.us  # unofficial rebroadcast of paid cable
+ConcertChannel.us  # unofficial rebroadcast of paid cable
+CartoonNetwork.us  # unofficial rebroadcast of paid cable
+DisneyChannel.us  # unofficial rebroadcast of paid cable
+NickJr.us  # unofficial rebroadcast of paid cable
+Freeform.us  # unofficial rebroadcast of paid cable
+History.us  # unofficial rebroadcast of paid cable
+NationalGeographic.us  # unofficial rebroadcast of paid cable
+Bravo.us  # unofficial rebroadcast of paid cable
