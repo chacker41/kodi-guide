@@ -114,3 +114,10 @@ got = [(t, n) for t, n, h, u in free_tv(ftv, {"dup.us", "abcnewslive.us"}, set()
 assert got == [("New.us", "New"), ("Jam.us", "Monster Jam"), ("BotflixTV.us", "Botflix TV")], got
 ftv2 = ['#EXTINF:-1 group-title="Canada",Global News', 'https://jmp2.uk/plu-2.m3u8']   # no id, not in the USA group
 assert free_tv(ftv2, set(), set(), set(), {}, {}) == []
+
+# a dead stream's own server stands in too (same operator), but never a DASH manifest
+st = [{"channel": "Shop.us", "feed": "SD", "url": "https://cdn.shop.example/live/master.mpd"},
+      {"channel": "Shop.us", "feed": "SD", "url": "https://cdn.shop.example/live/master.m3u8"},
+      {"channel": "Shop.us", "feed": "SD", "url": "https://reseller.example/shop/index.m3u8"}]
+assert spare_stream("Shop.us", "SD", st, {"https://cdn.shop.example/live/master.mpd"}, "https://cdn.shop.example/live/master.mpd") == "https://cdn.shop.example/live/master.m3u8"
+assert spare_stream("Shop.us", "SD", st[2:], set(), "https://cdn.shop.example/live/master.mpd") is None

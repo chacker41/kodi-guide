@@ -127,3 +127,14 @@ https://rfdtv-jw.cdn.vustreams.com/live/7cba1a3b-318a-4097-8492-374478370b91/liv
 https://25f6ebf6.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fT3ZlcnRpbWVfSExT/playlist.m3u8  # Overtime: timed out (504)
 https://ntv2.akamaized.net/hls/live/2013923/NASA-NTV2-HLS/master.m3u8  # NASA TV Media (Free-TV): not found 2026-12-07
 https://api.new.livestream.com/accounts/12638076/events/8488790/live.m3u8  # KTCA-DT5 (Free-TV): no such server 2026-12-07
+# Checked 2026-12-07 evening from the NAS (Jellyfin's own ffprobe and playlist -> segment), one at a time.
+https://cbsn-mia.cbsnstream.cbsnews.com/out/v1/ac174b7938264d24ae27e56f6584bca0/master.m3u8  # CBS News Miami: segments not found (404)
+https://rpn.bozztv.com/trn01/gusa-TVSFilmNoir/index.m3u8  # TVS Film Noir Network: "Not found" page, no playlist
+https://cdn-shop-lc-01.akamaized.net/Content/DASH_DASH/Live/channel(ott)/master.mpd  # Shop LC: DASH, Jellyfin's ffmpeg gets nothing
+https://d341pfs1smb2ef.cloudfront.net/Vevo_70s.m3u8  # Vevo '70s: segments refused (403)
+https://d3svsvgc81yfe1.cloudfront.net/Vevo_80s.m3u8  # Vevo '80s: segments refused (403)
+https://d29u7uq3k6xqk0.cloudfront.net/Vevo_90s.m3u8  # Vevo '90s: segments refused (403)
+https://d3150hggbcolbo.cloudfront.net/Vevo_2K.m3u8  # Vevo 2K: segments refused (403)
+https://d2hdqrshyzxswl.cloudfront.net/Vevo_Retro_Rock.m3u8  # Vevo Retro Rock: segments refused (403)
+https://rpn.bozztv.com/gusa/gusa-TVSCartoonNetwork/index.m3u8  # TVS Pinball Network: encryption key server refuses ffmpeg
+https://d1b16tvvxk3tnu.cloudfront.net/TED.m3u8  # TED: segments refused (403)

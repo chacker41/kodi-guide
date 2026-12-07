@@ -247,11 +247,14 @@ def dead_streams():
     return {l.split()[0] for l in open(DEAD, encoding="utf-8") if l.strip() and not l.startswith("#")}
 
 
-def spare_stream(ch, feed, streams, dead):
-    """Another of iptv-org's streams (streams.json) for a channel whose playlist stream is dead: a free service's
-    (FAST_HOST) that is not dead itself and needs no referrer or user agent, the same feed first. None if none."""
-    alts = [s for s in streams if s.get("channel") == ch and FAST_HOST.match(s.get("url", "")) and s["url"] not in dead
-            and not s.get("referrer") and not s.get("user_agent")]
+def spare_stream(ch, feed, streams, dead, url=""):
+    """Another of iptv-org's streams (streams.json) for a channel whose playlist stream (url) is dead: a free
+    service's (FAST_HOST) or one on the dead stream's own server (the same operator), not dead itself, not a DASH
+    manifest, needing no referrer or user agent; the same feed first. None if none."""
+    host = re.match(r"https?://([^/]+)/", url)
+    same = lambda u: host and u.startswith(host[0])
+    alts = [s for s in streams if s.get("channel") == ch and (FAST_HOST.match(s.get("url", "")) or same(s.get("url", "")))
+            and s["url"] not in dead and ".mpd" not in s["url"] and not s.get("referrer") and not s.get("user_agent")]
     alts.sort(key=lambda s: s.get("feed") != feed)
     return alts[0]["url"] if alts else None
 
@@ -329,7 +332,7 @@ def load_channels():
             continue
         url = stream_lines(text, i)
         if url and url.splitlines()[-1] in dead:
-            url = spare_stream(ch, fd, streams, dead)
+            url = spare_stream(ch, fd, streams, dead, url.splitlines()[-1])
         if url:
             found.append((tid, base_name(tid, line.rsplit(",", 1)[-1].strip(), feeds, channels), line.rsplit(",", 1)[0], url))
     # (tvg-id, iptv-org's name, the #EXTINF up to its title, address lines, (name, feed, is main));
