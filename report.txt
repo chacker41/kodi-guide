@@ -1,0 +1,9 @@
+built 2026-12-19 15:03 UTC
+US English channels: 1188, with listings (kept): 510, left out: 678
+logos: 510 of 510
+iptv-epg.org: 173 channels, 7203 listings
+Pluto TV: 206 channels, 3887 listings
+Samsung TV Plus: 48 channels, 484 listings
+Plex: 29 channels, 828 listings
+Roku: 4 channels, 307 listings
+iptv-org/epg grab: 130 channels, 4278 listings
