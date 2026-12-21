@@ -40,6 +40,7 @@ CBSNewsLosAngeles.us@SD	138
 CBSNewsMinnesota.us@SD	139
 CBSNewsNewYork.us@SD	140
 CBSNewsPittsburgh.us@SD	141
+CNBCWorld.us@SD	142
 ACCDigitalNetwork.us@SD	200
 AmericanNinjaWarrior.us@SD	201
 beINSportsUSA.us@SD	202
@@ -107,6 +108,9 @@ PFLMMA.us	263
 ACCNetwork.us@SD	264
 PursuitChannel.us@SD	265
 Willow.us@SD	266
+FanDuelTV.us@SD	267
+FoxSports2.us@HD	268
+NESN.us@SD	269
 00sReplay.us@SD	300
 24HourFreeMovies.us@SD	301
 50CentAction.us@SD	302
@@ -184,6 +188,12 @@ Cinevault80s.us@SD	373
 LifetimeMovies.us@East	374
 TribecaChannel.us@SD	375
 Starz.us@East	376
+Showtime2.us@East	377
+ShowtimeShowcase.us@East	378
+StarzEdge.us@East	379
+StarzEncore.us@East	380
+SundanceTV.us@East	381
+TheMovieChannel.us@East	382
 48Hours.us@US	400
 AcapulcoShore.us@US	401
 AllRealitybyWEtv.us@SD	402
@@ -328,6 +338,7 @@ WesternTV.us@SD	555
 RiahTV.us@HD	556
 Portlandia.us@SD	557
 Laff.us@SD	558
+HBOComedy.us@East	559
 AE.us@East	600
 ABC.us@WWSB	601
 AceTV.us@KCKSLD	602
@@ -411,6 +422,7 @@ truTV.us@West	679
 BBCAmerica.us@East	680
 FX.us@East	681
 TheGrioTV.us@SD	682
+BET.us@East	683
 AmericasTestKitchen.us@SD	700
 AntiquesRoadTrip.us@SD	701
 AXSTV.us@SD	702
@@ -472,6 +484,7 @@ VevoRetroRock.us@SD	757
 bonappetit.us@SD	758
 FYI.us@East	759
 RVTV.us@HD	760
+TLC.us@East	761
 90sKids.us@SD	800
 90sKidsTV2.us@SD	801
 AMGTV.us@SD	802
@@ -531,6 +544,7 @@ WatchitKID.us@SD	855
 YuGiOh.us@SD	856
 Freeform.us@East	857
 DisneyJunior.us@East	858
+HallmarkChannel.us@East	859
 AmericanHeroesChannel.us@SD	900
 AMP2.us@SD	901
 AnimalPlanet.us@East	902
@@ -569,6 +583,7 @@ DangerTV.us@SD	934
 NationalGeographicWild.us@East	935
 VICETV.us@SD	936
 DiscoveryScience.us@SD	937
+OxygenTrueCrime.us@East	938
 BigTenNetwork.us@SD	950
 Bounce.us@SD	951
 Bravo.us@East	952
