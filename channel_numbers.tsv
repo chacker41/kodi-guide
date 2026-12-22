@@ -111,6 +111,7 @@ Willow.us@SD	266
 FanDuelTV.us@SD	267
 FoxSports2.us@HD	268
 NESN.us@SD	269
+BigTenNetwork.us@SD	270
 00sReplay.us@SD	300
 24HourFreeMovies.us@SD	301
 50CentAction.us@SD	302
@@ -194,6 +195,8 @@ StarzEdge.us@East	379
 StarzEncore.us@East	380
 SundanceTV.us@East	381
 TheMovieChannel.us@East	382
+Bonanza.us@CA	383
+Rawhide.us@CA	384
 48Hours.us@US	400
 AcapulcoShore.us@US	401
 AllRealitybyWEtv.us@SD	402
@@ -339,6 +342,7 @@ RiahTV.us@HD	556
 Portlandia.us@SD	557
 Laff.us@SD	558
 HBOComedy.us@East	559
+ILoveLucy.us@CA	560
 AE.us@East	600
 ABC.us@WWSB	601
 AceTV.us@KCKSLD	602
@@ -423,6 +427,14 @@ BBCAmerica.us@East	680
 FX.us@East	681
 TheGrioTV.us@SD	682
 BET.us@East	683
+ABC.us@WFTV	684
+AceTV.us@SD	685
+AmericasNextTopModel.us@CA	686
+CBS.us@WANF	687
+Fox.us@WHNS	688
+MNT.us@KPTV	689
+NBC.us@WMCTV	690
+Roar.us@KCWX	691
 AmericasTestKitchen.us@SD	700
 AntiquesRoadTrip.us@SD	701
 AXSTV.us@SD	702
@@ -584,7 +596,8 @@ NationalGeographicWild.us@East	935
 VICETV.us@SD	936
 DiscoveryScience.us@SD	937
 OxygenTrueCrime.us@East	938
-BigTenNetwork.us@SD	950
+PBS.us@KETS	939
+WorldChannel.us@KOCETV	940
 Bounce.us@SD	951
 Bravo.us@East	952
 BYUTV.us@SD	953
