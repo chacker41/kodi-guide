@@ -113,6 +113,8 @@ FoxSports2.us@HD	268
 NESN.us@SD	269
 BigTenNetwork.us@SD	270
 FTFSports.us@SD	271
+CBSSportsNetworkUSA.us@HD	272
+NFLRedZone.us@SD	273
 00sReplay.us@SD	300
 24HourFreeMovies.us@SD	301
 50CentAction.us@SD	302
@@ -198,6 +200,7 @@ SundanceTV.us@East	381
 TheMovieChannel.us@East	382
 Bonanza.us@CA	383
 Rawhide.us@CA	384
+PlutoTVSpotlight.us@SD	385
 48Hours.us@US	400
 AcapulcoShore.us@US	401
 AllRealitybyWEtv.us@SD	402
@@ -283,6 +286,7 @@ Baywatch.us@US	481
 Cops.us@SD	482
 IronChef.us@US	483
 UniversalCrime.us@East	484
+Nosey.us@US	485
 AngerManagementChannel.us@SD	500
 BETThrowbacks.us@SD	501
 BeverlyHillbillies.us@US	502
@@ -344,6 +348,7 @@ Portlandia.us@SD	557
 Laff.us@SD	558
 HBOComedy.us@East	559
 ILoveLucy.us@CA	560
+USANetwork.us@East	561
 AE.us@East	600
 ABC.us@WWSB	601
 AceTV.us@KCKSLD	602
@@ -436,6 +441,7 @@ Fox.us@WHNS	688
 MNT.us@KPTV	689
 NBC.us@WMCTV	690
 Roar.us@KCWX	691
+XploreTV.us@SD	692
 AmericasTestKitchen.us@SD	700
 AntiquesRoadTrip.us@SD	701
 AXSTV.us@SD	702
@@ -498,6 +504,7 @@ bonappetit.us@SD	758
 FYI.us@East	759
 RVTV.us@HD	760
 TLC.us@East	761
+TravelChannel.us@East	762
 90sKids.us@SD	800
 90sKidsTV2.us@SD	801
 AMGTV.us@SD	802
