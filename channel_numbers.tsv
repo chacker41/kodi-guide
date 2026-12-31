@@ -45,6 +45,8 @@ BotflixNewsNetwork.us@HD	143
 News12LongIsland.us@SD	144
 News12NewJersey.us@SD	145
 Newsy.us@SD	146
+NBC4LosAngelesNews.us@HD	147
+NBC5ChicagoNews.us@HD	148
 ACCDigitalNetwork.us@SD	200
 AmericanNinjaWarrior.us@SD	201
 beINSportsUSA.us@SD	202
@@ -215,6 +217,7 @@ Rawhide.us@CA	384
 PlutoTVSpotlight.us@SD	385
 SonyMovies.us@SD	386
 UniversalPremiere.us@East	387
+ShowtimeExtreme.us@East	388
 48Hours.us@US	400
 AcapulcoShore.us@US	401
 AllRealitybyWEtv.us@SD	402
@@ -672,11 +675,14 @@ Wired2FishTV.us@SD	980
 WomensSportsNetwork.us@SD	981
 YesNetwork.us@SD	982
 MeritStreet.us@SD	1100
+CircleCountry.us@SD	1101
 NBCLX.us@SD	1102
 Olelo55.us@SD	1103
 PhillyCAM.us@SD	1104
 RightNowTV.us@SD	1105
-CircleCountry.us@SD	1106
-MeTV.us@SD	1107
-UniversalReality.us@SD	1108
-WANF461.us@HD	1109
+MeTV.us@SD	1110
+NBC.us@WWBT	1111
+Roar.us@KOKITV	1112
+ScreamboxTV.us@SD	1113
+UniversalReality.us@SD	1114
+WANF461.us@HD	1115
